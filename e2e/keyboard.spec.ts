@@ -10,7 +10,7 @@ import { expect, test } from '@playwright/test'
 const CORRECT_ANSWERS = [
   'How easily answers can be read off the description',
   'No — the secret is a short vector hidden inside noisy modular equations',
-  'SIS — a shortest-vector problem',
+  'SIS — find a nonzero kernel vector within a length bound',
   'None — implicit rejection is behaving exactly as specified',
   'Hardness appears only in high dimension, where the best known algorithms take exponential time',
 ]

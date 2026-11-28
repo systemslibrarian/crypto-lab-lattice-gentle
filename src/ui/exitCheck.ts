@@ -46,15 +46,15 @@ const QUESTIONS: Question[] = [
       'LWE — a closest-vector (decoding) problem',
       'LWE — a shortest-vector problem',
       'SIS — a closest-vector (decoding) problem',
-      'SIS — a shortest-vector problem',
+      'SIS — find a nonzero kernel vector within a length bound',
     ],
     correct: 3,
     why:
-      'A short kernel vector of A is exactly Short Integer Solutions, and it is a short vector in the lattice built from A — SVP in disguise. ' +
-      'LWE is the other column: recovering s from b = A·s + e is decoding a point near the lattice, CVP/BDD in disguise (Exhibit 4).',
+      'SIS asks for any nonzero vector within the stated bound in the integer lattice defined by A·z ≡ 0 modulo q. SVP asks for a shortest nonzero vector. ' +
+      'The LWE example in Exhibit 4 asks for a lattice point near the observations. Several candidates meet its coordinate error bound.',
   },
   {
-    text: 'A tampered ML-KEM ciphertext decapsulates to a key that does not match the sender’s. Which property failed?',
+    text: 'An ML-KEM ciphertext passes the input checks but fails the internal re-encryption comparison. The recipient obtains a different key. Which property failed?',
     options: [
       'Security — the scheme just leaked information',
       'Correctness — decryption has a bug',
@@ -63,8 +63,7 @@ const QUESTIONS: Question[] = [
     ],
     correct: 2,
     why:
-      'FIPS 203 decapsulation never visibly refuses: an invalid ciphertext yields a pseudorandom fallback key derived from the secret value z, ' +
-      'so outsiders cannot distinguish rejection from success (Exhibit 5). Mismatched keys on tampered input is the specified behavior, not a failure.',
+      'FIPS 203 requires external checks, including the ciphertext length. After those checks pass, a failed re-encryption comparison selects a fallback key derived from the secret z and the received ciphertext.',
   },
   {
     text: 'This page solves SVP outright and repairs bad bases before your eyes. Why does that not break ML-KEM?',

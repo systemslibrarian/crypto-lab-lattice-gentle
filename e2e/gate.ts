@@ -531,7 +531,7 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
 
   for (const name of [
     /the secret is a short vector/,
-    /SIS — a shortest-vector problem/,
+    /SIS — find a nonzero kernel vector within a length bound/,
     /implicit rejection is behaving exactly/,
     /Hardness appears only in high dimension/,
   ]) {
