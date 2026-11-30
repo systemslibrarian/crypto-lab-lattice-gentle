@@ -163,13 +163,33 @@ export async function expectNoHorizontalOverflow(page: Page, label: string): Pro
     // scroll width — naming it sends you off fixing the wrong element. Every
     // numeric table on this page is exactly such a case.
     const clipped = (el: Element): boolean => {
+      // An absolutely positioned box is clipped by its CONTAINING BLOCK, not by
+      // the nearest scroller, so skip ancestors that do not establish one.
+      const pos = getComputedStyle(el).position
+      if (pos === "fixed") return false
+      let needPositioned = pos === "absolute"
       let n = el.parentElement
       // Stop BEFORE <body>: when a viewport-level clip exists, body itself
       // answers "hidden" to this walk, every element reads as clipped, and the
       // oracle reports nothing at all — which is the failure it exists to
       // catch. Only a genuine scroller INSIDE the page excuses an overflow.
       while (n && n !== doc && n !== document.body) {
-        const ox = getComputedStyle(n).overflowX
+        const style = getComputedStyle(n)
+        if (needPositioned) {
+          if (
+            style.position === "static" &&
+            style.transform === "none" &&
+            style.filter === "none" &&
+            style.perspective === "none" &&
+            !style.contain.includes("paint") &&
+            !style.contain.includes("layout")
+          ) {
+            n = n.parentElement
+            continue
+          }
+          needPositioned = false
+        }
+        const ox = style.overflowX
         if (ox === 'auto' || ox === 'scroll' || ox === 'hidden' || ox === 'clip') return true
         n = n.parentElement
       }
