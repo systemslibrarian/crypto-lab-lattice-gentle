@@ -171,9 +171,9 @@
           <p class="cl-hero-why-text">
             ML-KEM can help a TLS handshake establish a shared secret. Symmetric encryption protects the traffic. The designs
             Signal (PQXDH) and Apple (iMessage PQ3) published use its pre-standard ancestor Kyber; ML-DSA is the
-            lattice signature chosen to replace RSA and ECDSA signing. The hardness both
-            lean on traces back to one geometric gap — a bad basis hides the short vectors a good basis reveals. See
-            that gap once and "lattice-based" stops being a buzzword.
+            lattice signature standardized for uses such as software and certificate signing. Both use noisy equations
+            over polynomial modules. The small geometric examples below build intuition for the lattice problems
+            behind their security assumptions; they are not the encryption or signature algorithms themselves.
           </p>
         </aside>
       </header>
@@ -185,9 +185,9 @@
         <p>
           Take two arrows and stamp a dot at every whole-number combination of them — that endless, perfectly regular
           grid of dots is a lattice. The same grid can be described by many different pairs of arrows, and here is the
-          strange part: short, near-perpendicular arrows make the grid's secrets (its shortest dot, its nearest dot to
-          any spot) easy to read off, while long, nearly-parallel arrows describe the <em>identical</em> grid and hide
-          everything. That asymmetry is the guiding <em>intuition</em> of lattice-based cryptography — but hold it
+          useful part: short, near-perpendicular arrows can make short vectors and nearby points easier to find,
+          while long, nearly-parallel arrows can obscure the geometry of the <em>identical</em> grid. Rounding in a
+          basis is not guaranteed to find the closest point. That contrast is one <em>intuition</em> for lattice-based cryptography — but hold it
           loosely: ML-KEM and ML-DSA never hand honest users a secret good basis. Their secrets are <em>short
           vectors</em> hidden inside noisy modular equations (Exhibits 4–5), and what the schemes stand on is the
           conjectured hardness of short-vector problems in high dimension, connected to MLWE and MSIS by security
@@ -208,7 +208,8 @@
         <p class="what-this-isnt">
           ⚠ Not production crypto — a teaching demo with deliberately tiny parameters. It shows why the problems are
           believed hard; it does not prove hardness, and 2D lattices themselves are <em>easy</em> (Exhibit 3 solves
-          them before your eyes — the hardness lives in dimension 500+).
+          them before your eyes). Security depends on the full parameters, error distribution, algebraic structure,
+          and attack model; there is no universal dimension at which every lattice becomes hard.
         </p>
         <details>
           <summary>Glossary — the eleven words this page leans on</summary>
@@ -221,7 +222,7 @@
             <li role="listitem"><strong>LWE</strong> — Learning With Errors: recover s from noisy linear equations b = As + e mod q.</li>
             <li role="listitem"><strong>SIS</strong> — Short Integer Solutions: find a short nonzero z with Az = 0 mod q.</li>
             <li role="listitem"><strong>MLWE / MSIS</strong> — the same problems with polynomials in Z<sub>q</sub>[x]/(x&#8319;+1) as entries.</li>
-            <li role="listitem"><strong>KEM</strong> — a scheme that transports a random shared key (not your message).</li>
+            <li role="listitem"><strong>KEM</strong> — a scheme that establishes a shared secret for use with symmetric encryption and authentication.</li>
             <li role="listitem"><strong>Signature</strong> — a scheme where only the key holder can produce values a public verifier accepts.</li>
           </ul>
           <p>
@@ -230,6 +231,30 @@
             <a href="https://cryptography101.ca/kyber-dilithium/">cryptography101.ca Kyber/Dilithium slides</a>
             (August 2024 — the V1/V2/V3 page citations). Every worked-example value on this page runs as a
             regression test against those sources.
+          </p>
+        </details>
+        <details>
+          <summary>From noisy equations to ML-KEM and ML-DSA</summary>
+          <p>
+            In LWE, public values satisfy <strong>b = As + e mod q</strong>. The secret s and small errors e are
+            unknown; arithmetic wraps modulo q. This is not ordinary least-squares fitting of slightly inaccurate
+            measurements. Module-LWE replaces scalar entries with polynomials, giving a compact algebraic structure.
+            <a href="https://doi.org/10.6028/NIST.FIPS.203">FIPS 203</a> uses this structure for ML-KEM key establishment.
+            <a href="https://doi.org/10.6028/NIST.FIPS.204">FIPS 204, §3.2</a> bases ML-DSA on MLWE and
+            SelfTargetMSIS assumptions. Signing uses a private key; verification uses the public key and does not decrypt a message.
+          </p>
+          <p>
+            <strong>Research context, reviewed 12 December 2026:</strong> the
+            <a href="https://cirg.org/statements/1/">Cryptography Incident Review Group's 30 November assessment</a>
+            says the new quantum attack on some structured-lattice problems is an asymptotic advance, but costs more
+            than previous attacks at current ML-KEM and ML-DSA parameters. Its speedup concerns growing the ring degree;
+            these standards keep that degree at 256 and increase module dimensions for higher security levels.
+            This is not a practical break or a proof of lasting security.
+          </p>
+          <p>
+            Further reading: <a href="https://ceoeconomy.com/article/lattice-post-quantum-cryptography-explained-ml-kem-ml-dsa">CEO Economy,
+            <em>Lattice cryptography explained</em> (10 December 2026)</a>, the supplied introductory article.
+            The standards and the assessment above support the technical distinctions in this lesson.
           </p>
         </details>
       </section>

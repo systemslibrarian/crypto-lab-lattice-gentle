@@ -414,7 +414,7 @@ function kyberPanel(seeds: { k: number; d: number }): HTMLElement {
       h(
         'p',
         {},
-        'A KEM transports a random key, not your message. Decapsulation decrypts, re-encrypts what it found, and compares ciphertexts — but on a mismatch it does not announce failure: it outputs a pseudorandom fallback key derived from a secret z, indistinguishable on the wire from success (FIPS 203\'s implicit rejection). Both ciphertexts and both keys below are computed for real.',
+        'A KEM establishes a shared secret; symmetric encryption and authentication then protect application data. After input checks, ML-KEM decapsulation decrypts its internal ciphertext, re-encrypts what it found, and compares ciphertexts. An internal comparison mismatch selects a fallback key derived from the secret z and the received ciphertext instead of returning an explicit rejection flag (FIPS 203, Algorithm 18). That rule alone does not guarantee that a surrounding protocol hides failures. Both ciphertexts and both keys below are computed for real.',
       ),
       h('div', { class: 'button-row' }, kemBtn, tamperBtn),
       kemRegion,
@@ -713,7 +713,7 @@ function dilithiumPanel(seeds: { k: number; d: number }): HTMLElement {
     h(
       'p',
       { class: 'panel-note' },
-      'The exact toy parameters and worked example of the course slides, presented as the slides do: without t-compression or hint bits. ML-DSA-87 (FIPS 204) runs the same commit–challenge–answer–abort loop at scale, plus normative machinery listed below:',
+      'The exact toy parameters and worked example of the course slides, presented as the slides do: without t-compression or hint bits. The signer uses a private key; anyone with the public key can verify the message and signature. Verification does not remove noise to decrypt a message. ML-DSA-87 (FIPS 204) runs the same commit–challenge–answer–abort loop at scale, plus normative machinery listed below:',
     ),
     h(
       'details',
