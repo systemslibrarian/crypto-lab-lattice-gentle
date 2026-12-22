@@ -5,3 +5,4 @@ playwright-report/
 *.pdf
 extracted-notes.txt
 chat.md
+__pycache__/

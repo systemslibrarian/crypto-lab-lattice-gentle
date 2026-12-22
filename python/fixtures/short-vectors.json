@@ -1,0 +1,247 @@
+{
+ "source": "Examples 3.2 (SIS) and 4.3 (LWE) of A. Menezes, A gentle introduction to lattice-based cryptography, eprint 2026/1098 v1.1, as printed in Exhibit 4 of this lab. The other matrices are random numbers from Python's random module.",
+ "computed_with": "numpy 2.5.3: all 16,807 vectors and all 103,823 secrets are checked at once. Neither the lab's code nor this kit's code was used.",
+ "sis": {
+  "n": 3,
+  "m": 5,
+  "q": 13,
+  "bound": 3,
+  "cases": [
+   {
+    "name": "Example 3.2",
+    "A": [[10, 6, 3, 6, 0], [9, 11, 0, 10, 3], [7, 11, 5, 7, 8]],
+    "solutions": [[-3, 3, 0, 2, 0], [-2, 2, 0, -3, 0], [2, -2, 0, 3, 0], [3, -3, 0, -2, 0]]
+   },
+   {
+    "name": "random 1",
+    "A": [[7, 3, 1, 8, 3], [7, 8, 8, 2, 10], [6, 1, 10, 2, 5]],
+    "solutions": [
+     [-3, -2, -3, 0, -3],
+     [-3, 3, 0, -3, -1],
+     [-2, 3, -2, 0, -2],
+     [-1, 0, 2, -3, 1],
+     [0, -1, 2, -2, -3],
+     [0, 1, -2, 2, 3],
+     [1, 0, -2, 3, -1],
+     [2, -3, 2, 0, 2],
+     [3, -3, 0, 3, 1],
+     [3, 2, 3, 0, 3]
+    ]
+   },
+   {
+    "name": "random 2",
+    "A": [[9, 12, 2, 10, 7], [3, 11, 1, 0, 6], [12, 1, 3, 9, 2]],
+    "solutions": [[-1, 3, -3, 3, 2], [0, -1, -1, 0, 2], [0, 1, 1, 0, -2], [1, -3, 3, -3, -2]]
+   }
+  ],
+  "unsolvable": [[5, 11, 2, 0, 1], [2, 5, 7, 3, 0], [3, 9, 10, 1, 8]],
+  "answers_to_example": [
+   {
+    "answer": [2, -2, 0, 3, 0],
+    "won": true,
+    "title": "Short vector found",
+    "detail": "Every row of A·z is 0 modulo 13, and every number in z is from -3 to 3. 4 vectors win this game."
+   },
+   {
+    "answer": [-3, 3, 0, 2, 0],
+    "won": true,
+    "title": "Short vector found",
+    "detail": "Every row of A·z is 0 modulo 13, and every number in z is from -3 to 3. 4 vectors win this game."
+   },
+   {
+    "answer": [1, 0, 0, 0, 0],
+    "won": false,
+    "title": "The equations do not hold",
+    "detail": "Row 1 of A·z is 10 modulo 13. Every row must be 0."
+   },
+   {
+    "answer": [-3, -3, -3, 3, -2],
+    "won": false,
+    "title": "The equations do not hold",
+    "detail": "Row 2 of A·z is 3 modulo 13. Every row must be 0."
+   },
+   {
+    "answer": [0, 0, 0, 0, 0],
+    "won": false,
+    "title": "The zero vector does not count",
+    "detail": "It solves these equations for every matrix. At least one number in z must be different from 0."
+   },
+   {
+    "answer": [2, 11, 0, 3, 0],
+    "won": false,
+    "title": "The vector is too long",
+    "detail": "The equations hold, but z contains 11. Every number must be from -3 to 3."
+   },
+   {
+    "answer": [4, -4, 0, 6, 0],
+    "won": false,
+    "title": "The vector is too long",
+    "detail": "The equations hold, but z contains 4. Every number must be from -3 to 3."
+   },
+   {
+    "answer": [0, 0, 0, 0, 9007199254740986],
+    "won": false,
+    "title": "The vector is too long",
+    "detail": "The equations hold, but z contains 9007199254740986. Every number must be from -3 to 3."
+   }
+  ],
+  "refused": [
+   {"answer": 7, "error": "recover(oracle) must return a list of 5 whole numbers, for example [1, 0, -2, 0, 3]."},
+   {
+    "answer": "1 0 -2 0 3",
+    "error": "recover(oracle) must return a list of 5 whole numbers, for example [1, 0, -2, 0, 3]."
+   },
+   {
+    "answer": {"z": [1, 0, -2, 0, 3]},
+    "error": "recover(oracle) must return a list of 5 whole numbers, for example [1, 0, -2, 0, 3]."
+   },
+   {
+    "answer": [],
+    "error": "recover(oracle) must return a list of 5 whole numbers, for example [1, 0, -2, 0, 3]. Your list has 0 items."
+   },
+   {
+    "answer": [1, 0, -2, 0],
+    "error": "recover(oracle) must return a list of 5 whole numbers, for example [1, 0, -2, 0, 3]. Your list has 4 items."
+   },
+   {
+    "answer": [1, 0, -2, 0, 3, 0],
+    "error": "recover(oracle) must return a list of 5 whole numbers, for example [1, 0, -2, 0, 3]. Your list has 6 items."
+   },
+   {
+    "answer": [1, 0, 0.5, 0, 3],
+    "error": "recover(oracle) must return a list of 5 whole numbers, for example [1, 0, -2, 0, 3]. The item at index 2 is not a whole number."
+   },
+   {
+    "answer": [true, 0, 0, 0, 0],
+    "error": "recover(oracle) must return a list of 5 whole numbers, for example [1, 0, -2, 0, 3]. The item at index 0 is not a whole number."
+   },
+   {
+    "answer": [0, 0, 0, 0, "3"],
+    "error": "recover(oracle) must return a list of 5 whole numbers, for example [1, 0, -2, 0, 3]. The item at index 4 is not a whole number."
+   },
+   {
+    "answer": [0, [1], 0, 0, 0],
+    "error": "recover(oracle) must return a list of 5 whole numbers, for example [1, 0, -2, 0, 3]. The item at index 1 is not a whole number."
+   },
+   {
+    "answer": [0, 0, 0, null, 0],
+    "error": "recover(oracle) must return a list of 5 whole numbers, for example [1, 0, -2, 0, 3]. The item at index 3 is not a whole number."
+   },
+   {
+    "answer": [1e+300, 0, 0, 0, 0],
+    "error": "recover(oracle) must return a list of 5 whole numbers, for example [1, 0, -2, 0, 3]. The item at index 0 is not a whole number."
+   }
+  ]
+ },
+ "lwe": {
+  "m": 5,
+  "n": 3,
+  "q": 47,
+  "bound": 2,
+  "cases": [
+   {
+    "name": "Example 4.3",
+    "A": [[27, 13, 13], [1, 46, 23], [16, 13, 30], [18, 16, 19], [22, 0, 3]],
+    "b": [30, 28, 25, 34, 32],
+    "solutions": [
+     {"s": [2, 15, 12], "e": [1, 0, 2, 0, -1]},
+     {"s": [19, 34, 12], "e": [0, 2, 0, 1, 1]},
+     {"s": [41, 33, 7], "e": [1, 0, -1, -2, 2]}
+    ]
+   },
+   {
+    "name": "random 1",
+    "A": [[0, 36, 42], [30, 31, 36], [18, 7, 10], [10, 16, 26], [29, 25, 38]],
+    "b": [21, 14, 37, 9, 32],
+    "solutions": [{"s": [24, 8, 44], "e": [0, 0, 2, 1, 2]}, {"s": [28, 0, 24], "e": [0, 2, -2, -2, 0]}]
+   },
+   {
+    "name": "random 2",
+    "A": [[22, 16, 31], [22, 46, 31], [44, 8, 33], [31, 24, 29], [30, 20, 36]],
+    "b": [8, 34, 37, 26, 39],
+    "solutions": [{"s": [44, 4, 17], "e": [0, 0, -1, 0, 1]}]
+   }
+  ],
+  "exact": {
+   "A": [[24, 27, 20], [41, 10, 5], [26, 26, 30], [46, 30, 16], [25, 27, 19]],
+   "secret": [33, 46, 32],
+   "b": [42, 46, 6, 26, 43]
+  },
+  "secret_of_example": [2, 15, 12],
+  "answers_to_example": [
+   {
+    "answer": [2, 15, 12],
+    "won": true,
+    "title": "This secret fits every row",
+    "detail": "Every error is from -2 to 2. 3 secrets fit this game, and yours is the one that was used to make b."
+   },
+   {
+    "answer": [19, 34, 12],
+    "won": true,
+    "title": "This secret fits every row",
+    "detail": "Every error is from -2 to 2. 3 secrets fit this game, and yours is not the one that was used to make b."
+   },
+   {
+    "answer": [41, 33, 7],
+    "won": true,
+    "title": "This secret fits every row",
+    "detail": "Every error is from -2 to 2. 3 secrets fit this game, and yours is not the one that was used to make b."
+   },
+   {
+    "answer": [1, 2, 3],
+    "won": false,
+    "title": "This secret does not fit",
+    "detail": "The error in row 1 is -15. Every error must be from -2 to 2."
+   },
+   {
+    "answer": [0, 0, 0],
+    "won": false,
+    "title": "This secret does not fit",
+    "detail": "The error in row 1 is -17. Every error must be from -2 to 2."
+   },
+   {
+    "answer": [0, 16, 8],
+    "won": false,
+    "title": "This secret does not fit",
+    "detail": "The error in row 5 is 8. Every error must be from -2 to 2."
+   },
+   {
+    "answer": [0, 0, 17],
+    "won": false,
+    "title": "This secret does not fit",
+    "detail": "The error in row 1 is -3. Every error must be from -2 to 2."
+   }
+  ],
+  "refused": [
+   {"answer": 7, "error": "recover(oracle) must return a list of 3 whole numbers, for example [7, 0, 31]."},
+   {
+    "answer": [7, 0],
+    "error": "recover(oracle) must return a list of 3 whole numbers, for example [7, 0, 31]. Your list has 2 items."
+   },
+   {
+    "answer": [7, 0, 31, 1],
+    "error": "recover(oracle) must return a list of 3 whole numbers, for example [7, 0, 31]. Your list has 4 items."
+   },
+   {
+    "answer": [7, 0.5, 31],
+    "error": "recover(oracle) must return a list of 3 whole numbers, for example [7, 0, 31]. The item at index 1 is not a whole number."
+   },
+   {
+    "answer": [false, 0, 0],
+    "error": "recover(oracle) must return a list of 3 whole numbers, for example [7, 0, 31]. The item at index 0 is not a whole number."
+   },
+   {
+    "answer": [2, 15, -35],
+    "error": "Every number of the secret must be from 0 to 46, but the item at index 2 is -35. Use % 47 to bring it into this range."
+   },
+   {
+    "answer": [2, 62, 12],
+    "error": "Every number of the secret must be from 0 to 46, but the item at index 1 is 62. Use % 47 to bring it into this range."
+   },
+   {
+    "answer": [47, 15, 12],
+    "error": "Every number of the secret must be from 0 to 46, but the item at index 0 is 47. Use % 47 to bring it into this range."
+   }
+  ]
+ }
+}

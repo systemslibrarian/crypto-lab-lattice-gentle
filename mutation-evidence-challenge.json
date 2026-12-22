@@ -1,0 +1,334 @@
+{
+  "recordedAt": "2026-12-22T09:20:37.256Z",
+  "testFile": "src/challenge/short-vectors.test.ts",
+  "sourceSha256": "1d233a2a3a789a5c286fc7a76b4908aa453d0239a6279d9e6cd4517cf14be222",
+  "baselineArtifactSha256": "1fe169053cee7b5a1f9665171fd4a4430f632c7c81f02be729a12c84dae54cdc",
+  "restoredArtifactSha256": "1fe169053cee7b5a1f9665171fd4a4430f632c7c81f02be729a12c84dae54cdc",
+  "mutations": [
+    {
+      "name": "SIS: the equations are not checked",
+      "file": "src/challenge/short-vectors.ts",
+      "artifactSha256": "38c6d6c0f7d6cfe286278e1e1edfd6d319209a9e6e237099e4e9eccb713b29e5",
+      "failedTest": "needs the equations, a nonzero vector and short numbers, each on its own"
+    },
+    {
+      "name": "SIS: one correct row is enough",
+      "file": "src/challenge/short-vectors.ts",
+      "artifactSha256": "a81f1d3c2fa289ae128623a84adf6a10d5490a25fd6f38ee2e8fd9d8eb41cea1",
+      "failedTest": "needs the equations, a nonzero vector and short numbers, each on its own"
+    },
+    {
+      "name": "SIS: the zero vector counts as nonzero",
+      "file": "src/challenge/short-vectors.ts",
+      "artifactSha256": "1ce0beb5f1c7f1e81346d6b27597d3d79ded57e2a185c80134d7e82fe1181e46",
+      "failedTest": "needs the equations, a nonzero vector and short numbers, each on its own"
+    },
+    {
+      "name": "SIS: every vector counts as short",
+      "file": "src/challenge/short-vectors.ts",
+      "artifactSha256": "3d05dd9e39e4a74e73efccdf243e6c895bbd0f31da8d30c74e42bd2bda953925",
+      "failedTest": "needs the equations, a nonzero vector and short numbers, each on its own"
+    },
+    {
+      "name": "SIS: the length is measured modulo q",
+      "file": "src/challenge/short-vectors.ts",
+      "artifactSha256": "14dba41d623e2b7cea86665a5be542e8eabdad324bc43f7fea2b4e6176d1ff07",
+      "failedTest": "needs the equations, a nonzero vector and short numbers, each on its own"
+    },
+    {
+      "name": "SIS: the equations are dropped from the win",
+      "file": "src/challenge/short-vectors.ts",
+      "artifactSha256": "5888b420ed13b637c23ad199ded26a7b47d01a250aa2811a66684395c64cb21c",
+      "failedTest": "needs the equations, a nonzero vector and short numbers, each on its own"
+    },
+    {
+      "name": "SIS: nonzero is dropped from the win",
+      "file": "src/challenge/short-vectors.ts",
+      "artifactSha256": "ca8e8c4e6cd3e09ead27308ce3393d37e95f9b659b25a9e7e72f14984d5461b8",
+      "failedTest": "needs the equations, a nonzero vector and short numbers, each on its own"
+    },
+    {
+      "name": "SIS: short is dropped from the win",
+      "file": "src/challenge/short-vectors.ts",
+      "artifactSha256": "2d9ca94f5e2d4b9f482069d128bc05e84dacae28a3a1c8812abb952359dae4bb",
+      "failedTest": "needs the equations, a nonzero vector and short numbers, each on its own"
+    },
+    {
+      "name": "LWE: every secret wins",
+      "file": "src/challenge/short-vectors.ts",
+      "artifactSha256": "a8ffc6a438c131ae4c9d4d4c44b74cba3e3400e74a8f2d433aacef4578efbda7",
+      "failedTest": "needs an error from -2 to 2 in every row of the LWE game, and accepts every secret that fits"
+    },
+    {
+      "name": "LWE: an error of 3 is still small",
+      "file": "src/challenge/short-vectors.ts",
+      "artifactSha256": "960e1658f787e4b001bded14c0dfc3a975dedaab395876e5ed785ae51cd73aba",
+      "failedTest": "needs an error from -2 to 2 in every row of the LWE game, and accepts every secret that fits"
+    },
+    {
+      "name": "LWE: only errors of 1 are small",
+      "file": "src/challenge/short-vectors.ts",
+      "artifactSha256": "f1094c3d669348b4989abc0c8d36007683697d8946a59c2db1ce32e7c6339dbe",
+      "failedTest": "needs an error from -2 to 2 in every row of the LWE game, and accepts every secret that fits"
+    },
+    {
+      "name": "LWE: only the secret that made b wins",
+      "file": "src/challenge/short-vectors.ts",
+      "artifactSha256": "723d909c49cfc78e2f002d2a972e42c50975ca7159e6e8371634c4de283a9353",
+      "failedTest": "gives every answer in the fixture the expected decision, title and explanation"
+    },
+    {
+      "name": "SIS: every game has the same matrix",
+      "file": "src/challenge/short-vectors.ts",
+      "artifactSha256": "b8c36e095dedf4885020c7bae75ae712f85c38e7779c449ab7cc9f5d33db705d",
+      "failedTest": "draws a new SIS matrix for every game, always with a vector to find"
+    },
+    {
+      "name": "SIS: the matrix never contains 12",
+      "file": "src/challenge/short-vectors.ts",
+      "artifactSha256": "2761419dcdf3f036e163f47dbed35653aea9ad9e13a90c54fdc50066c454fbf2",
+      "failedTest": "draws a new SIS matrix for every game, always with a vector to find"
+    },
+    {
+      "name": "SIS: a matrix without an answer is played",
+      "file": "src/challenge/short-vectors.ts",
+      "artifactSha256": "6cabe002cd05bcba942c08fc1053d8ada34540b5aff80947c11169923a2103b2",
+      "failedTest": "draws a SIS matrix again when no short vector solves it"
+    },
+    {
+      "name": "SIS: the winning vectors are not counted",
+      "file": "src/challenge/short-vectors.ts",
+      "artifactSha256": "9f5212eed7315733d25f0f890b93aedada2e021be94459b4a213bd7e01f8afa0",
+      "failedTest": "draws a SIS matrix again when no short vector solves it"
+    },
+    {
+      "name": "LWE: every game has the same matrix",
+      "file": "src/challenge/short-vectors.ts",
+      "artifactSha256": "01cb9c1fd830dec27e4d4b4ff830aa17b19fe3d8e479002aecc3af1cb01a00eb",
+      "failedTest": "draws a new matrix, a new secret and new errors for every LWE game"
+    },
+    {
+      "name": "LWE: every game has the same secret",
+      "file": "src/challenge/short-vectors.ts",
+      "artifactSha256": "638c74c5d85bf92f381fe821f6bdcd92f3c2e85db39e26894c9e2830bcf4e823",
+      "failedTest": "draws a new matrix, a new secret and new errors for every LWE game"
+    },
+    {
+      "name": "LWE: the errors are never negative",
+      "file": "src/challenge/short-vectors.ts",
+      "artifactSha256": "10dab3cbbff03ac2b2acd2aa5cc1962f4e30cb3806b82998b5c3b11be1a3541c",
+      "failedTest": "draws a new matrix, a new secret and new errors for every LWE game"
+    },
+    {
+      "name": "LWE: every game has the same errors",
+      "file": "src/challenge/short-vectors.ts",
+      "artifactSha256": "2d181c35b616ebaf092c6b304062475986d91da2f70507f4681fe9647afc46aa",
+      "failedTest": "draws a new matrix, a new secret and new errors for every LWE game"
+    },
+    {
+      "name": "LWE: the matrix never contains 46",
+      "file": "src/challenge/short-vectors.ts",
+      "artifactSha256": "223a2aa9816567b75507bda49a66918d72d7d7bd309b27b343f0f8f5b20d6ad9",
+      "failedTest": "makes b from the secret and the errors, and draws again when a secret fits without errors"
+    },
+    {
+      "name": "LWE: the secret never contains 46",
+      "file": "src/challenge/short-vectors.ts",
+      "artifactSha256": "c794b3b15881a613cb6634e76d9cb2da357b4fc17dfcb47740a6ede5040a78b6",
+      "failedTest": "makes b from the secret and the errors, and draws again when a secret fits without errors"
+    },
+    {
+      "name": "LWE: an error can be 3",
+      "file": "src/challenge/short-vectors.ts",
+      "artifactSha256": "cccbd848c5d581d037e4d2eaa0f0f603baee362c1027a53b00619cde83362f78",
+      "failedTest": "makes b from the secret and the errors, and draws again when a secret fits without errors"
+    },
+    {
+      "name": "LWE: an error is never 2",
+      "file": "src/challenge/short-vectors.ts",
+      "artifactSha256": "5c73db166a91a7dc8a20e471be416bfdf343012b5c3163f4eebe49cf65b744ad",
+      "failedTest": "makes b from the secret and the errors, and draws again when a secret fits without errors"
+    },
+    {
+      "name": "LWE: b is not reduced modulo q",
+      "file": "src/challenge/short-vectors.ts",
+      "artifactSha256": "490fc1d735b013c99b09f1ca47380100d5054555a919f2b44e3da82a9d54b182",
+      "failedTest": "makes b from the secret and the errors, and draws again when a secret fits without errors"
+    },
+    {
+      "name": "LWE: a secret may fit without any error",
+      "file": "src/challenge/short-vectors.ts",
+      "artifactSha256": "833cfe8ccbe7b93f19ff5a1b8e7af261339b827dd4e3d2dab70070072a2e9957",
+      "failedTest": "makes b from the secret and the errors, and draws again when a secret fits without errors"
+    },
+    {
+      "name": "LWE: only the secret that made b is checked for an exact fit",
+      "file": "src/challenge/short-vectors.ts",
+      "artifactSha256": "9bf5511fefb9eea6458ffcb1e9e719b774245a1bf7d0356cf922317a0c6fbb7a",
+      "failedTest": "draws again when another secret, not the one that made b, fits without errors"
+    },
+    {
+      "name": "LWE: the fitting secrets are not counted",
+      "file": "src/challenge/short-vectors.ts",
+      "artifactSha256": "4ae5c34d17a2fffbf71e32c44ea6c2307f5c6ff787c2c11a4cf053948252c034",
+      "failedTest": "makes b from the secret and the errors, and draws again when a secret fits without errors"
+    },
+    {
+      "name": "more free calls than the page says",
+      "file": "src/challenge/short-vectors.ts",
+      "artifactSha256": "36914d040306c2f5c339173cc2a0ef0986eaa121b5d425d30594d3b9c0083dc8",
+      "failedTest": "pins the free info calls, the toy sizes and the values each exercise discloses"
+    },
+    {
+      "name": "the call limit is not enforced",
+      "file": "src/challenge/short-vectors.ts",
+      "artifactSha256": "5bf8de72b09b337d10ddf2fded541d2f321faba0cfb6ab29573e08b392740ad3",
+      "failedTest": "stops the game on an argument to info() or too many calls"
+    },
+    {
+      "name": "info() accepts an argument",
+      "file": "src/challenge/short-vectors.ts",
+      "artifactSha256": "f914e66fe427019fac54e90a5e878ffb0365742eb06dc1ae93a4528be5066da1",
+      "failedTest": "stops the game on an argument to info() or too many calls"
+    },
+    {
+      "name": "SIS: info() leaves out the bound",
+      "file": "src/challenge/short-vectors.ts",
+      "artifactSha256": "7163fc81eb635b8764e7bceac4a1392001ab5e28990aa41603ed0f1718b93d24",
+      "failedTest": "pins the free info calls, the toy sizes and the values each exercise discloses"
+    },
+    {
+      "name": "SIS: info() gives the rows of A in another order",
+      "file": "src/challenge/short-vectors.ts",
+      "artifactSha256": "129873ddc45f342d4da776785f6dc698013872210f6288eafb05cf1ea1eb4218",
+      "failedTest": "pins the free info calls, the toy sizes and the values each exercise discloses"
+    },
+    {
+      "name": "SIS: info() gives another modulus",
+      "file": "src/challenge/short-vectors.ts",
+      "artifactSha256": "0f8f67d83f4edacd03c24a97c4ed6c4bac7cfc4b13692eabd6a53e315697707b",
+      "failedTest": "pins the free info calls, the toy sizes and the values each exercise discloses"
+    },
+    {
+      "name": "SIS: info() gives another bound",
+      "file": "src/challenge/short-vectors.ts",
+      "artifactSha256": "9fae231e102dfc60cd7ba98d194f78df6d72df2316afee880eb6f005dc26a93c",
+      "failedTest": "pins the free info calls, the toy sizes and the values each exercise discloses"
+    },
+    {
+      "name": "SIS: info() gives away how many answers win",
+      "file": "src/challenge/short-vectors.ts",
+      "artifactSha256": "97f6e6a44d9b59610f286edf4742733c8f635f769ab578652eb4ff7264848486",
+      "failedTest": "pins the free info calls, the toy sizes and the values each exercise discloses"
+    },
+    {
+      "name": "LWE: info() gives the rows of A in another order",
+      "file": "src/challenge/short-vectors.ts",
+      "artifactSha256": "b11d0a774112c9e687eef9939d45a666645bd0b3516315b02eedfc149978c02f",
+      "failedTest": "pins the free info calls, the toy sizes and the values each exercise discloses"
+    },
+    {
+      "name": "LWE: info() gives another modulus",
+      "file": "src/challenge/short-vectors.ts",
+      "artifactSha256": "24da69ed6b733b558fc6f2b07d9409c5978ec419073dc4e1ceb6d161c5d83c3f",
+      "failedTest": "pins the free info calls, the toy sizes and the values each exercise discloses"
+    },
+    {
+      "name": "LWE: info() gives another bound",
+      "file": "src/challenge/short-vectors.ts",
+      "artifactSha256": "1fc3fc84a3a267141663e4f3d616db3d0835ac11f081353713216edb844b35fe",
+      "failedTest": "pins the free info calls, the toy sizes and the values each exercise discloses"
+    },
+    {
+      "name": "LWE: info() leaves out the bound",
+      "file": "src/challenge/short-vectors.ts",
+      "artifactSha256": "6cd8433ffeace9d51099471f7749c1fb8bbca5b00d9947afd56da73f6ddb4e65",
+      "failedTest": "pins the free info calls, the toy sizes and the values each exercise discloses"
+    },
+    {
+      "name": "LWE: info() gives away the secret",
+      "file": "src/challenge/short-vectors.ts",
+      "artifactSha256": "b51ab13fc1ae7e2719388c4b15ccd3fd87a9c361594eb1f5e33359bdcc7271cb",
+      "failedTest": "pins the free info calls, the toy sizes and the values each exercise discloses"
+    },
+    {
+      "name": "LWE: info() gives b without the errors",
+      "file": "src/challenge/short-vectors.ts",
+      "artifactSha256": "85bfaff534402c57a1366fb07f49bad00365a68e85ea0eaeb413ee751fa64892",
+      "failedTest": "pins the free info calls, the toy sizes and the values each exercise discloses"
+    },
+    {
+      "name": "SIS: the first row is always blamed",
+      "file": "src/challenge/short-vectors.ts",
+      "artifactSha256": "83a7e04a12a384fdc68cc26d4153bb373a1cc7abbee04c6d888842993571431f",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "SIS: the zero vector is reported as a win",
+      "file": "src/challenge/short-vectors.ts",
+      "artifactSha256": "f7aebede536a0770c4cdf46046a51561c33276a1889163765a275b6b618f7123",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "SIS: a long vector is reported as a win",
+      "file": "src/challenge/short-vectors.ts",
+      "artifactSha256": "2fbe99ff5a7fd2a8b2f71a4ec4fb11160a912baa1d7623a46ed06d8bb75a55d8",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "LWE: the first row is always blamed",
+      "file": "src/challenge/short-vectors.ts",
+      "artifactSha256": "5df0bfd9a63e50906dcd771f0048f2b30c9da4a109bb208cb2c781ea0584a0ec",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "LWE: every secret is called the one that made b",
+      "file": "src/challenge/short-vectors.ts",
+      "artifactSha256": "9bb3d570a6c591ffd0891b9a3ba10229ba88289c040199a291bf53d75f996bc4",
+      "failedTest": "names the first thing that went wrong in plain words"
+    },
+    {
+      "name": "a text or a dictionary is not refused as the wrong type",
+      "file": "src/challenge/short-vectors.ts",
+      "artifactSha256": "6e773721c461b3086fcd0952ae1b97b6b14d40de7ae823a78e5b315512fe13d6",
+      "failedTest": "refuses every answer of the wrong shape with the words in the fixture"
+    },
+    {
+      "name": "a list of any length is accepted",
+      "file": "src/challenge/short-vectors.ts",
+      "artifactSha256": "0e6ce525e403071d72fa48e563f2d8b2683a685330f6950a62d0eaaf9fa00ccb",
+      "failedTest": "refuses every answer of the wrong shape with the words in the fixture"
+    },
+    {
+      "name": "fractions are accepted",
+      "file": "src/challenge/short-vectors.ts",
+      "artifactSha256": "0255fd364a27f816f697a1a8d99dccd40feef12021bd6158c3d256a78171a06f",
+      "failedTest": "refuses every answer of the wrong shape with the words in the fixture"
+    },
+    {
+      "name": "True counts as the number 1",
+      "file": "src/challenge/short-vectors.ts",
+      "artifactSha256": "97e4118be53b92b291897dd32bd0252b607328b1925655c6ae1eec929b650803",
+      "failedTest": "refuses every answer of the wrong shape with the words in the fixture"
+    },
+    {
+      "name": "LWE: negative numbers are accepted",
+      "file": "src/challenge/short-vectors.ts",
+      "artifactSha256": "b1be5c830d4917b058cf92b322b6bb71c3752c7c80ee004c9647022a2ddf40c5",
+      "failedTest": "refuses every answer of the wrong shape with the words in the fixture"
+    },
+    {
+      "name": "LWE: 47 is accepted as a number modulo 47",
+      "file": "src/challenge/short-vectors.ts",
+      "artifactSha256": "91cd4c0314e5d2069ddb8365a462fdbe36d062180e447afafd5a8dd05ca8534e",
+      "failedTest": "refuses every answer of the wrong shape with the words in the fixture"
+    },
+    {
+      "name": "the record hides the secret after the game",
+      "file": "src/challenge/short-vectors.ts",
+      "artifactSha256": "9e78cf0e7301cd8c28aa78870283168c7c1d27cb54c8197baa22b899614607fd",
+      "failedTest": "records the arithmetic and the number of winning answers with the result"
+    }
+  ],
+  "allKilled": true
+}
