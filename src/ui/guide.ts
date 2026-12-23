@@ -5,24 +5,37 @@
  * mode is the original all-on-one-page view for instructors and returning
  * readers. Deep links (#exhibit-N) open the owning step directly; the
  * ?kseed/?dseed query parameters keep restoring exhibit state in both modes.
+ * The rail is the page's exhibit strip: one numbered link per step, then the
+ * Challenge, which stands below the steps in both modes.
  */
 import { h } from './dom'
 
 type Mode = 'guided' | 'reference'
 
 interface Step {
-  label: string
+  title: string // the step's short name in the exhibit strip
+  label: string // the same step in the Back / Next buttons
   sections: string[] // section element ids, in DOM order
 }
 
 const STEPS: Step[] = [
-  { label: '1 · Basis', sections: ['intro', 'exhibit-1'] },
-  { label: '2 · SVP/CVP', sections: ['exhibit-2'] },
-  { label: '3 · Reduce', sections: ['exhibit-3'] },
-  { label: '4 · LWE & SIS', sections: ['exhibit-4'] },
-  { label: '5 · Schemes', sections: ['exhibit-5'] },
-  { label: '6 · Check', sections: ['exit-check', 'honest'] },
+  { title: 'Basis', label: '1 · Basis', sections: ['intro', 'exhibit-1'] },
+  { title: 'SVP/CVP', label: '2 · SVP/CVP', sections: ['exhibit-2'] },
+  { title: 'Reduce', label: '3 · Reduce', sections: ['exhibit-3'] },
+  { title: 'LWE & SIS', label: '4 · LWE & SIS', sections: ['exhibit-4'] },
+  { title: 'Schemes', label: '5 · Schemes', sections: ['exhibit-5'] },
+  { title: 'Check', label: '6 · Check', sections: ['exit-check', 'honest'] },
 ]
+
+/** A strip cell: a two-digit number that screen readers skip, then the title. */
+function stripLink(id: string, href: string, n: number, title: string): HTMLAnchorElement {
+  return h(
+    'a',
+    { class: 'exhibit-strip-item', id, href },
+    h('span', { class: 'exhibit-strip-num', 'aria-hidden': 'true', text: String(n).padStart(2, '0') }),
+    ` ${title}`,
+  )
+}
 
 const MODE_KEY = 'lg-mode'
 
@@ -64,16 +77,28 @@ export function mountGuide(barRoot: HTMLElement, navRoot: HTMLElement): void {
     }),
   )
 
-  // --- progress rail ---
-  const railBtns: HTMLButtonElement[] = STEPS.map((s, i) => {
-    const b = h('button', { id: `rail-step-${i + 1}`, type: 'button', text: s.label })
-    b.addEventListener('click', () => {
-      if (mode === 'guided') goToStep(i, true)
-      else sections.get(s.sections[0])?.scrollIntoView()
+  // --- progress rail: the exhibit strip ---
+  // In Reference mode a cell is a plain link to its section. In Guided mode a
+  // plain click opens the step instead (a modified click still opens a tab).
+  const railLinks: HTMLAnchorElement[] = STEPS.map((s, i) => {
+    const a = stripLink(`rail-step-${i + 1}`, `#${s.sections[0]}`, i + 1, s.title)
+    a.addEventListener('click', (event) => {
+      if (mode !== 'guided' || event.button !== 0) return
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+      event.preventDefault()
+      goToStep(i, true)
     })
-    return b
+    return a
   })
-  const rail = h('nav', { class: 'guide-rail', 'aria-label': 'Lesson progress' }, ...railBtns)
+  const cells: HTMLAnchorElement[] = [...railLinks]
+  if (document.getElementById('challenge')) {
+    cells.push(stripLink('rail-step-challenge', '#challenge', STEPS.length + 1, 'Challenge'))
+  }
+  const rail = h(
+    'nav',
+    { class: 'exhibit-strip', 'aria-label': 'Lesson progress' },
+    h('ol', { role: 'list' }, ...cells.map((a) => h('li', {}, a))),
+  )
 
   // --- prev / next ---
   const prevBtn = h('button', { type: 'button' })
@@ -113,7 +138,7 @@ export function mountGuide(barRoot: HTMLElement, navRoot: HTMLElement): void {
     referenceBtn.setAttribute('aria-pressed', String(mode === 'reference'))
     const inStep = new Set(STEPS[step].sections)
     for (const [id, el] of sections) el.hidden = mode === 'guided' && !inStep.has(id)
-    railBtns.forEach((b, i) => {
+    railLinks.forEach((b, i) => {
       if (mode === 'guided' && i === step) b.setAttribute('aria-current', 'step')
       else b.removeAttribute('aria-current')
     })
@@ -130,7 +155,7 @@ export function mountGuide(barRoot: HTMLElement, navRoot: HTMLElement): void {
     if (target >= 0 && mode === 'guided' && target !== step) goToStep(target, true)
   })
 
-  barRoot.append(modeGroup, rail)
+  barRoot.append(rail, modeGroup)
   navRoot.append(nav)
   apply()
 }

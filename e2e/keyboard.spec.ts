@@ -36,8 +36,8 @@ test('guided walkthrough is keyboard operable and moves focus to each step headi
   }
   await expect(page.locator('#exhibit-1')).toBeHidden()
 
-  // the rail jumps back to the start
-  await page.getByRole('button', { name: '1 · Basis' }).focus()
+  // the rail (the exhibit strip) jumps back to the start; its cells are links named by their titles
+  await page.getByRole('navigation', { name: 'Lesson progress' }).getByRole('link', { name: 'Basis', exact: true }).focus()
   await page.keyboard.press('Enter')
   await expect(page.locator('#exhibit-1')).toBeVisible()
   await expect(page.locator('#exit-check')).toBeHidden()

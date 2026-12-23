@@ -604,7 +604,9 @@ export async function driveAllStates(page: Page, theme: string): Promise<void> {
 /** Press the guided-mode Next button and confirm it landed. */
 async function nextStep(page: Page, label: string): Promise<void> {
   await page.getByRole('button', { name: `Next: ${label} ›` }).click()
+  // The rail is the exhibit strip: a link per step, named by its title alone ('2 · SVP/CVP' -> 'SVP/CVP').
+  const title = label.replace(/^\d+ · /, '')
   await expect(
-    page.getByRole('navigation', { name: 'Lesson progress' }).getByRole('button', { name: label }),
+    page.getByRole('navigation', { name: 'Lesson progress' }).getByRole('link', { name: title, exact: true }),
   ).toHaveAttribute('aria-current', 'step')
 }
