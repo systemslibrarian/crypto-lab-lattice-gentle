@@ -58,6 +58,88 @@
       "officialSource": "https://csrc.nist.gov/pubs/fips/202/final",
       "crossrefSource": "https://api.crossref.org/works/10.6028/NIST.FIPS.202",
       "note": null
+    },
+    {
+      "catalogId": "CL18637",
+      "doi": "10.1007/BF01457454",
+      "title": "Factoring polynomials with rational coefficients",
+      "authors": [
+        "A. K. Lenstra",
+        "Hendrik W. Lenstra Jr.",
+        "László Lovász"
+      ],
+      "year": "1982",
+      "venue": "Mathematische Annalen 261(4)",
+      "publisher": "Springer Nature",
+      "citation": "Arjen K. Lenstra, Hendrik W. Lenstra Jr. and László Lovász. Factoring Polynomials with Rational Coefficients. Mathematische Annalen 261(4), 1982.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/BF01457454",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "catalogId": "ARX-2401.03703v1",
+      "doi": "10.1145/1568318.1568324",
+      "title": "On lattices, learning with errors, random linear codes, and cryptography",
+      "authors": [
+        "Oded Regev"
+      ],
+      "year": "2009",
+      "venue": "Journal of the ACM 56(6)",
+      "publisher": "Association for Computing Machinery",
+      "citation": "Oded Regev. On Lattices, Learning with Errors, Random Linear Codes, and Cryptography. Journal of the ACM 56(6), 2009.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1145/1568318.1568324",
+      "checkedUtc": "2026-12-23",
+      "note": "The Master Catalog row ARX-2401.03703v1 is the arXiv posting of this paper (doi:10.48550/arXiv.2401.03703, 2024); OpenAlex resolves that DOI to this Journal of the ACM work, so the published version is cited."
+    },
+    {
+      "catalogId": "EP2015-0046",
+      "doi": "10.1515/jmc-2015-0016",
+      "title": "On the concrete hardness of Learning with Errors",
+      "authors": [
+        "Martin R. Albrecht",
+        "Rachel Player",
+        "Sam Scott"
+      ],
+      "year": "2015",
+      "venue": "Journal of Mathematical Cryptology 9(3)",
+      "publisher": "De Gruyter",
+      "citation": "Martin R. Albrecht, Rachel Player and Sam Scott. On the Concrete Hardness of Learning with Errors. Journal of Mathematical Cryptology 9(3), 2015.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1515/jmc-2015-0016",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "catalogId": "CL13417",
+      "doi": "10.1007/978-3-030-17259-6_19",
+      "title": "Decryption Failure Attacks on IND-CCA Secure Lattice-Based Schemes",
+      "authors": [
+        "Jan-Pieter D’Anvers",
+        "Qian Guo",
+        "Thomas Johansson",
+        "Alexander Nilsson",
+        "Fréderik Vercauteren",
+        "Ingrid M.R. Verbauwhede"
+      ],
+      "year": "2019",
+      "venue": "Public-Key Cryptography – PKC 2019",
+      "publisher": "Springer Science+Business Media",
+      "citation": "Jan-Pieter D'Anvers, Qian Guo, Thomas Johansson, Alexander Nilsson, Frederik Vercauteren and Ingrid Verbauwhede. Decryption Failure Attacks on IND-CCA Secure Lattice-Based Schemes. Public-Key Cryptography (PKC), 2019.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/978-3-030-17259-6_19",
+      "checkedUtc": "2026-12-23"
+    },
+    {
+      "catalogId": "CL15464",
+      "doi": "10.1007/11761679_17",
+      "title": "Learning a Parallelepiped: Cryptanalysis of GGH and NTRU Signatures",
+      "authors": [
+        "Phong Q. Nguyễn",
+        "Oded Regev"
+      ],
+      "year": "2006",
+      "venue": "Advances in Cryptology – EUROCRYPT 2006",
+      "publisher": "Springer Science+Business Media",
+      "citation": "Phong Q. Nguyen and Oded Regev. Learning a Parallelepiped: Cryptanalysis of GGH and NTRU Signatures. Advances in Cryptology (EUROCRYPT), 2006.",
+      "metadataSource": "https://api.openalex.org/works/doi:10.1007/11761679_17",
+      "checkedUtc": "2026-12-23",
+      "note": "The Master Catalog row gives no year or authors; its venue (EUROCRYPT 2006) names the same year as OpenAlex."
     }
   ]
 }

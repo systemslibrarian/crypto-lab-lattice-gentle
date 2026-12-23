@@ -399,15 +399,35 @@
 
 <section id="further-reading" aria-labelledby="further-reading-title">
     <h2 id="further-reading-title">Further reading</h2>
-    <p>Specifications for the cryptographic components and comparisons named below.</p>
+    <p>The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.</p>
     <ul role="list">
-      <li role="listitem"><strong>Standardized KEM example.</strong> National Institute of Standards and Technology (US). Module-lattice-based key-encapsulation mechanism standard. FIPS 203, National Institute of Standards and Technology (U.S.), 2024. <a href="https://doi.org/10.6028/NIST.FIPS.203" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.203</a>. The ML-KEM standard for comparison with the guide’s simplified examples.</li>
-      <li role="listitem"><strong>Standardized signature example.</strong> National Institute of Standards and Technology (US). Module-lattice-based digital signature standard. 2024. <a href="https://doi.org/10.6028/NIST.FIPS.204" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.204</a>. The ML-DSA standard for the signature comparison.</li>
-      <li role="listitem"><strong>SHA-3 and SHAKE functions.</strong> National Institute of Standards and Technology (US). SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions. FIPS 202, 2015. <a href="https://doi.org/10.6028/NIST.FIPS.202" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.202</a>. The hash and extendable-output function standard used by the standardized constructions.</li>
+      <li><strong>Original LLL lattice-reduction paper.</strong> Arjen K. Lenstra, Hendrik W. Lenstra Jr. and László Lovász. Factoring Polynomials with Rational Coefficients. Mathematische Annalen 261(4), 1982. <a href="https://doi.org/10.1007/BF01457454" target="_blank" rel="noopener noreferrer">doi:10.1007/BF01457454</a>. The paper that introduced the basis-reduction algorithm now called LLL, as a step towards factoring polynomials with rational coefficients in polynomial time; Exhibit 3 runs this algorithm on the 4D basis of Example 9.21, with every size reduction, Lovász check and swap shown.</li>
+      <li><strong>Original Learning With Errors paper.</strong> Oded Regev. On Lattices, Learning with Errors, Random Linear Codes, and Cryptography. Journal of the ACM 56(6), 2009. <a href="https://doi.org/10.1145/1568318.1568324" target="_blank" rel="noopener noreferrer">doi:10.1145/1568318.1568324</a>. Introduces the learning problem now called LWE, gives a quantum reduction from worst-case lattice problems such as GapSVP and SIVP to it, and builds a public-key cryptosystem on it: the problem that Exhibit 4 and the LWE exercise of the Challenge pose at toy size.</li>
+      <li><strong>Concrete cost of the attacks on LWE.</strong> Martin R. Albrecht, Rachel Player and Sam Scott. On the Concrete Hardness of Learning with Errors. Journal of Mathematical Cryptology 9(3), 2015. <a href="https://doi.org/10.1515/jmc-2015-0016" target="_blank" rel="noopener noreferrer">doi:10.1515/jmc-2015-0016</a>. Collects the published algorithms for solving LWE, reviews the lattice reduction step that several of them need, and estimates the resources each one takes for concrete parameters: the Challenge&#39;s programs search all secrets of a toy instance, and this survey shows how the cost of solving LWE grows as the parameters grow.</li>
+      <li><strong>Standardized KEM example.</strong> National Institute of Standards and Technology (US). Module-lattice-based key-encapsulation mechanism standard. FIPS 203, National Institute of Standards and Technology (U.S.), 2024. <a href="https://doi.org/10.6028/NIST.FIPS.203" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.203</a>. The ML-KEM standard for comparison with the guide’s simplified examples.</li>
+      <li><strong>Decryption-failure attacks on lattice schemes.</strong> Jan-Pieter D&#39;Anvers, Qian Guo, Thomas Johansson, Alexander Nilsson, Frederik Vercauteren and Ingrid Verbauwhede. Decryption Failure Attacks on IND-CCA Secure Lattice-Based Schemes. Public-Key Cryptography (PKC), 2019. <a href="https://doi.org/10.1007/978-3-030-17259-6_19" target="_blank" rel="noopener noreferrer">doi:10.1007/978-3-030-17259-6_19</a>. Turns decryption failures into key-recovery attacks on lattice-based schemes that are secure against chosen-ciphertext attacks: one reason real ML-KEM keeps the failure probability negligible, while the noise slider of Exhibit 5 lets you push the error past q/4 and watch decrypted bits flip.</li>
+      <li><strong>Standardized signature example.</strong> National Institute of Standards and Technology (US). Module-lattice-based digital signature standard. 2024. <a href="https://doi.org/10.6028/NIST.FIPS.204" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.204</a>. The ML-DSA standard for the signature comparison.</li>
+      <li><strong>Key recovery from leaky lattice signatures.</strong> Phong Q. Nguyen and Oded Regev. Learning a Parallelepiped: Cryptanalysis of GGH and NTRU Signatures. Advances in Cryptology (EUROCRYPT), 2006. <a href="https://doi.org/10.1007/11761679_17" target="_blank" rel="noopener noreferrer">doi:10.1007/11761679_17</a>. Cryptanalysis of the GGH and NTRU lattice signature schemes that recovers the secret key from signatures, a classic case of signatures that leak the key; the rejection-sampling loop of toy-Dilithium in Exhibit 5 is there so that published signatures do not leak the distribution of s₁.</li>
+      <li><strong>SHA-3 and SHAKE functions.</strong> National Institute of Standards and Technology (US). SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions. FIPS 202, 2015. <a href="https://doi.org/10.6028/NIST.FIPS.202" target="_blank" rel="noopener noreferrer">doi:10.6028/NIST.FIPS.202</a>. The hash and extendable-output function standard used by the standardized constructions.</li>
     </ul>
   </section>
 
 <!-- END GENERATED FURTHER READING -->
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+<nav class="related-demos" aria-labelledby="related-demos-title">
+    <h2 id="related-demos-title">Related demos</h2>
+    <ul role="list">
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-kyber-vault/">Kyber Vault</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-dilithium-seal/">Dilithium Seal</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-nonce-lattice/">Nonce Lattice</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-lwe-hints/">LWE Hints</a></li>
+      <li><a href="https://systemslibrarian.github.io/crypto-lab-pq-families/">PQ Families</a></li>
+    </ul>
+  </nav>
+
+<!-- END GENERATED RELATED DEMOS -->
 
 
   </body>

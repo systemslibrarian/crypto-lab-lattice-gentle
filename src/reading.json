@@ -1,5 +1,29 @@
 [
   {
+    "label": "Original LLL lattice-reduction paper",
+    "citation": "Arjen K. Lenstra, Hendrik W. Lenstra Jr. and László Lovász. Factoring Polynomials with Rational Coefficients. Mathematische Annalen 261(4), 1982.",
+    "doi": "10.1007/BF01457454",
+    "catalogId": "CL18637",
+    "checkedUtc": "2026-12-23",
+    "note": "The paper that introduced the basis-reduction algorithm now called LLL, as a step towards factoring polynomials with rational coefficients in polynomial time; Exhibit 3 runs this algorithm on the 4D basis of Example 9.21, with every size reduction, Lovász check and swap shown."
+  },
+  {
+    "label": "Original Learning With Errors paper",
+    "citation": "Oded Regev. On Lattices, Learning with Errors, Random Linear Codes, and Cryptography. Journal of the ACM 56(6), 2009.",
+    "doi": "10.1145/1568318.1568324",
+    "catalogId": "ARX-2401.03703v1",
+    "checkedUtc": "2026-12-23",
+    "note": "Introduces the learning problem now called LWE, gives a quantum reduction from worst-case lattice problems such as GapSVP and SIVP to it, and builds a public-key cryptosystem on it: the problem that Exhibit 4 and the LWE exercise of the Challenge pose at toy size."
+  },
+  {
+    "label": "Concrete cost of the attacks on LWE",
+    "citation": "Martin R. Albrecht, Rachel Player and Sam Scott. On the Concrete Hardness of Learning with Errors. Journal of Mathematical Cryptology 9(3), 2015.",
+    "doi": "10.1515/jmc-2015-0016",
+    "catalogId": "EP2015-0046",
+    "checkedUtc": "2026-12-23",
+    "note": "Collects the published algorithms for solving LWE, reviews the lattice reduction step that several of them need, and estimates the resources each one takes for concrete parameters: the Challenge's programs search all secrets of a toy instance, and this survey shows how the cost of solving LWE grows as the parameters grow."
+  },
+  {
     "label": "Standardized KEM example",
     "citation": "National Institute of Standards and Technology (US). Module-lattice-based key-encapsulation mechanism standard. FIPS 203, National Institute of Standards and Technology (U.S.), 2024.",
     "doi": "10.6028/NIST.FIPS.203",
@@ -8,12 +32,28 @@
     "note": "The ML-KEM standard for comparison with the guide’s simplified examples."
   },
   {
+    "label": "Decryption-failure attacks on lattice schemes",
+    "citation": "Jan-Pieter D'Anvers, Qian Guo, Thomas Johansson, Alexander Nilsson, Frederik Vercauteren and Ingrid Verbauwhede. Decryption Failure Attacks on IND-CCA Secure Lattice-Based Schemes. Public-Key Cryptography (PKC), 2019.",
+    "doi": "10.1007/978-3-030-17259-6_19",
+    "catalogId": "CL13417",
+    "checkedUtc": "2026-12-23",
+    "note": "Turns decryption failures into key-recovery attacks on lattice-based schemes that are secure against chosen-ciphertext attacks: one reason real ML-KEM keeps the failure probability negligible, while the noise slider of Exhibit 5 lets you push the error past q/4 and watch decrypted bits flip."
+  },
+  {
     "label": "Standardized signature example",
     "citation": "National Institute of Standards and Technology (US). Module-lattice-based digital signature standard. 2024.",
     "doi": "10.6028/NIST.FIPS.204",
     "catalogId": "CL11488",
     "checkedUtc": "2026-12-21",
     "note": "The ML-DSA standard for the signature comparison."
+  },
+  {
+    "label": "Key recovery from leaky lattice signatures",
+    "citation": "Phong Q. Nguyen and Oded Regev. Learning a Parallelepiped: Cryptanalysis of GGH and NTRU Signatures. Advances in Cryptology (EUROCRYPT), 2006.",
+    "doi": "10.1007/11761679_17",
+    "catalogId": "CL15464",
+    "checkedUtc": "2026-12-23",
+    "note": "Cryptanalysis of the GGH and NTRU lattice signature schemes that recovers the secret key from signatures, a classic case of signatures that leak the key; the rejection-sampling loop of toy-Dilithium in Exhibit 5 is there so that published signatures do not leak the distribution of s₁."
   },
   {
     "label": "SHA-3 and SHAKE functions",

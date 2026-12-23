@@ -111,14 +111,6 @@ npm run test:a11y  # axe (both themes + guided shell), keyboard-only workflows,
 npm run test:challenge-mutations  # proves that the Challenge tests notice a broken rule
 ```
 
-## Related Demos
-
-- [crypto-lab-kyber-vault](https://systemslibrarian.github.io/crypto-lab-kyber-vault/) — full-parameter ML-KEM
-- [crypto-lab-dilithium-seal](https://systemslibrarian.github.io/crypto-lab-dilithium-seal/) — full-parameter ML-DSA
-- [crypto-lab-nonce-lattice](https://systemslibrarian.github.io/crypto-lab-nonce-lattice/) — lattice attacks on leaky signatures (the attack lab this explainer is not)
-- [crypto-lab-lwe-hints](https://systemslibrarian.github.io/crypto-lab-lwe-hints/) — LWE with side-channel hints
-- [crypto-lab-pq-families](https://systemslibrarian.github.io/crypto-lab-pq-families/) — the non-lattice PQC families
-
 ## Build & Verify
 
 - **Vitest unit tests**, colocated in `src/**/*.test.ts`, all passing — round-trips, fail-closed rejections, implicit-rejection behavior (fallback key determinism and separation from the real key), property checks (Gauss output attains λ₁ against brute force; LLL output verified LLL-reduced), and exhaustive solution counts for the LWE/SIS instances.
@@ -146,10 +138,29 @@ Two audit items cannot be automated and remain deliberately open:
 
 <!-- BEGIN GENERATED FURTHER READING -->
 
+The research papers and specifications behind this lab: where each construction comes from, the attacks and analyses that test it, and the standards it follows. Each note says what that source adds to this lab.
+
+- **Original LLL lattice-reduction paper.** Arjen K. Lenstra, Hendrik W. Lenstra Jr. and László Lovász. Factoring Polynomials with Rational Coefficients. Mathematische Annalen 261(4), 1982. [doi:10.1007/BF01457454](https://doi.org/10.1007/BF01457454). The paper that introduced the basis-reduction algorithm now called LLL, as a step towards factoring polynomials with rational coefficients in polynomial time; Exhibit 3 runs this algorithm on the 4D basis of Example 9.21, with every size reduction, Lovász check and swap shown.
+- **Original Learning With Errors paper.** Oded Regev. On Lattices, Learning with Errors, Random Linear Codes, and Cryptography. Journal of the ACM 56(6), 2009. [doi:10.1145/1568318.1568324](https://doi.org/10.1145/1568318.1568324). Introduces the learning problem now called LWE, gives a quantum reduction from worst-case lattice problems such as GapSVP and SIVP to it, and builds a public-key cryptosystem on it: the problem that Exhibit 4 and the LWE exercise of the Challenge pose at toy size.
+- **Concrete cost of the attacks on LWE.** Martin R. Albrecht, Rachel Player and Sam Scott. On the Concrete Hardness of Learning with Errors. Journal of Mathematical Cryptology 9(3), 2015. [doi:10.1515/jmc-2015-0016](https://doi.org/10.1515/jmc-2015-0016). Collects the published algorithms for solving LWE, reviews the lattice reduction step that several of them need, and estimates the resources each one takes for concrete parameters: the Challenge's programs search all secrets of a toy instance, and this survey shows how the cost of solving LWE grows as the parameters grow.
 - **Standardized KEM example.** National Institute of Standards and Technology (US). Module-lattice-based key-encapsulation mechanism standard. FIPS 203, National Institute of Standards and Technology (U.S.), 2024. [doi:10.6028/NIST.FIPS.203](https://doi.org/10.6028/NIST.FIPS.203). The ML-KEM standard for comparison with the guide’s simplified examples.
+- **Decryption-failure attacks on lattice schemes.** Jan-Pieter D'Anvers, Qian Guo, Thomas Johansson, Alexander Nilsson, Frederik Vercauteren and Ingrid Verbauwhede. Decryption Failure Attacks on IND-CCA Secure Lattice-Based Schemes. Public-Key Cryptography (PKC), 2019. [doi:10.1007/978-3-030-17259-6_19](https://doi.org/10.1007/978-3-030-17259-6_19). Turns decryption failures into key-recovery attacks on lattice-based schemes that are secure against chosen-ciphertext attacks: one reason real ML-KEM keeps the failure probability negligible, while the noise slider of Exhibit 5 lets you push the error past q/4 and watch decrypted bits flip.
 - **Standardized signature example.** National Institute of Standards and Technology (US). Module-lattice-based digital signature standard. 2024. [doi:10.6028/NIST.FIPS.204](https://doi.org/10.6028/NIST.FIPS.204). The ML-DSA standard for the signature comparison.
+- **Key recovery from leaky lattice signatures.** Phong Q. Nguyen and Oded Regev. Learning a Parallelepiped: Cryptanalysis of GGH and NTRU Signatures. Advances in Cryptology (EUROCRYPT), 2006. [doi:10.1007/11761679_17](https://doi.org/10.1007/11761679_17). Cryptanalysis of the GGH and NTRU lattice signature schemes that recovers the secret key from signatures, a classic case of signatures that leak the key; the rejection-sampling loop of toy-Dilithium in Exhibit 5 is there so that published signatures do not leak the distribution of s₁.
 - **SHA-3 and SHAKE functions.** National Institute of Standards and Technology (US). SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions. FIPS 202, 2015. [doi:10.6028/NIST.FIPS.202](https://doi.org/10.6028/NIST.FIPS.202). The hash and extendable-output function standard used by the standardized constructions.
 
 <!-- END GENERATED FURTHER READING -->
 
 The page and this list share `src/reading.json`. Run `npm run reading:write` in the application directory after editing it; the build runs `npm run reading:check`. [The verification record](docs/doi-verification.json) records bibliographic metadata and editions. Existing cryptographic code and dated research claims are unchanged.
+
+## Related demos
+
+<!-- BEGIN GENERATED RELATED DEMOS -->
+
+- [Kyber Vault](https://systemslibrarian.github.io/crypto-lab-kyber-vault/)
+- [Dilithium Seal](https://systemslibrarian.github.io/crypto-lab-dilithium-seal/)
+- [Nonce Lattice](https://systemslibrarian.github.io/crypto-lab-nonce-lattice/)
+- [LWE Hints](https://systemslibrarian.github.io/crypto-lab-lwe-hints/)
+- [PQ Families](https://systemslibrarian.github.io/crypto-lab-pq-families/)
+
+<!-- END GENERATED RELATED DEMOS -->

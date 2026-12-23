@@ -1,0 +1,7 @@
+[
+  { "id": "kyber-vault", "title": "Kyber Vault" },
+  { "id": "dilithium-seal", "title": "Dilithium Seal" },
+  { "id": "nonce-lattice", "title": "Nonce Lattice" },
+  { "id": "lwe-hints", "title": "LWE Hints" },
+  { "id": "pq-families", "title": "PQ Families" }
+]
