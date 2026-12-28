@@ -78,6 +78,9 @@ test('a Challenge link lands on the panel, and the panel stays in every step and
   // The sticky header must not cover the title.
   const header = await page.locator('.cl-topbar').boundingBox();
   expect((await title.boundingBox())!.y).toBeGreaterThanOrEqual(header!.y + header!.height);
+  // A Challenge link opens Reference mode; the steps are walked in Guided mode.
+  await expect(page.locator('#mode-reference')).toHaveAttribute('aria-pressed', 'true');
+  await page.getByRole('button', { name: 'Guided', exact: true }).click();
 
   await page.locator('#student-code').fill('# my program');
   const last = page.locator('#exit-check');
@@ -93,6 +96,41 @@ test('a Challenge link lands on the panel, and the panel stays in every step and
   await page.locator('.challenge-callout a').click();
   await expect(title).toBeInViewport();
 });
+
+for (const anchor of ['challenge', 'student-adversary', 'attack-challenge']) {
+  test(`#${anchor} in Guided mode opens Reference, with the Challenge in view below the top bar`, async ({ page }) => {
+    const guided = page.locator('#mode-guided');
+    const reference = page.locator('#mode-reference');
+    const title = page.locator('#challenge h2').first();
+    const toGuided = async (): Promise<void> => {
+      await guided.click();
+      await expect(guided).toHaveAttribute('aria-pressed', 'true');
+      await expect(page.locator('#exhibit-3')).toBeHidden();
+    };
+    const expectReferenceAtChallenge = async (): Promise<void> => {
+      await expect(page).toHaveURL(/#challenge$/);
+      await expect(reference).toHaveAttribute('aria-pressed', 'true');
+      await expect(guided).toHaveAttribute('aria-pressed', 'false');
+      // The whole page shows: a step that Guided mode hides is on the page again.
+      await expect(page.locator('#exhibit-3')).toBeVisible();
+      await expect(title).toBeInViewport();
+      const header = await page.locator('.cl-topbar').boundingBox();
+      expect((await title.boundingBox())!.y).toBeGreaterThanOrEqual(header!.y + header!.height);
+    };
+
+    // Following the anchor on a page that is open in Guided mode.
+    await page.goto('.');
+    await toGuided();
+    await page.evaluate((hash) => { location.hash = hash; }, `#${anchor}`);
+    await expectReferenceAtChallenge();
+
+    // Opening the anchor in a new load, with Guided mode the stored reading mode.
+    await toGuided();
+    await page.goto('about:blank');
+    await page.goto(`./#${anchor}`);
+    await expectReferenceAtChallenge();
+  });
+}
 
 /* ---------- The same in every lab ---------- */
 

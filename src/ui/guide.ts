@@ -10,7 +10,13 @@
  */
 import { h } from './dom'
 
-type Mode = 'guided' | 'reference'
+export type Mode = 'guided' | 'reference'
+
+/** What the page can ask of the guide once it is mounted. */
+export interface Guide {
+  /** The reading-mode buttons' own switch: presses the button, shows or hides the steps, remembers the choice. */
+  setMode(next: Mode): void
+}
 
 interface Step {
   title: string // the step's short name in the exhibit strip
@@ -43,7 +49,7 @@ function stepOfSection(id: string): number {
   return STEPS.findIndex((s) => s.sections.includes(id))
 }
 
-export function mountGuide(barRoot: HTMLElement, navRoot: HTMLElement): void {
+export function mountGuide(barRoot: HTMLElement, navRoot: HTMLElement): Guide {
   const sections = new Map<string, HTMLElement>()
   for (const s of STEPS) {
     for (const id of s.sections) {
@@ -158,4 +164,5 @@ export function mountGuide(barRoot: HTMLElement, navRoot: HTMLElement): void {
   barRoot.append(rail, modeGroup)
   navRoot.append(nav)
   apply()
+  return { setMode }
 }
