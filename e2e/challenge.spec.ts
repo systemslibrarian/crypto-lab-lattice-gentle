@@ -288,3 +288,11 @@ test.describe('Python Challenge', () => {
     });
   }
 });
+
+test('Exhibit 4 offers the Challenge, and its link lands on the panel', async ({ page }) => {
+  await page.goto('./#exhibit-4');
+  const link = page.locator('#exhibit-4').getByRole('link', { name: 'Challenge', exact: true });
+  await expect(link).toBeVisible();
+  await link.click();
+  await expect(page.locator('#challenge h2').first()).toBeInViewport();
+});
